@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CHAPORT INITIALIZATION SCRIPT -->
+    <!-- Replace 'YOUR_CHAPORT_APP_ID' with your actual Chaport App ID -->
+    <script>
+        (function(w,d,v3){
+            w.chaportConfig = {
+                appId : '6b0ec2268554da9c2e8f15ef' 
+            };
+
+            if(w.chaport)return;v3=w.chaport={};v3._q=[];v3._l={};v3.q=function(){v3._q.push(arguments)};v3.on=function(e,fn){if(!v3._l[e])v3._l[e]=[];v3._l[e].push(fn)};var s=d.createElement(v3.tag);s.async=1;s.src="https://app.chaport.com/javascripts/insert.js";var f=d.getElementsByTagName(v3.tag)[0];f.parentNode.insertBefore(s,f);v3.tag="script";
+        })(window,document);
+    </script>
+</head>
+<body>
+
+    <!-- LOGO AREA -->
+    <div class="logo-container">
+        <!-- 👇 PASTE YOUR LOGO URL INSIDE src="" BELOW 👇 -->
+        <img src="https://via.placeholder.com/220x60/ffffff/002D74?text=YOUR+LOGO+HERE" alt="Company Logo">
+    </div>
+
+    <!-- PAGE 1: Login -->
+    <div id="page1" class="card">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(this)">Sign In</div>
+            <div class="tab" onclick="switchTab(this)">Sign Up</div>
+        </div>
+
+        <div class="form-content">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password">
+            </div>
+
+            <div class="options-row">
+                <div class="remember-wrapper">
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="remember-text">
+                        Remember Me
+                        <span class="info-icon" title="Keeps you logged in">i</span>
+                    </span>
+                </div>
+            </div>
+
+            <button class="btn-primary disabled" id="btnSignIn" onclick="goToPage2()">Sign In</button>
+
+            <div class="trouble-link">
+                <a href="#">Having Trouble Signing In?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Device Verification -->
+    <div id="page2" class="card verify-card">
+        <button class="close-btn" onclick="closeVerification()">&times;</button>
+
+        <div class="verify-content">
+            <h2 class="verify-title">Are you trying to sign in?</h2>
+
+            <div class="verify-info">
+                <div class="info-row">
+                    <span class="info-label">Device</span>
+                    <span class="info-value" id="deviceInfo">Chrome Mobile iOS</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Near</span>
+                    <span class="info-value" id="locationInfo">Dallas, TX</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Time</span>
+                    <span class="info-value" id="timeInfo">12/01/2026 07:15:54 CST</span>
+                </div>
+            </div>
+
+            <div class="verify-buttons">
+                <!-- This button now triggers the Chaport widget -->
+                <button class="btn-allow" onclick="allowDeviceAndOpenChat()">Yes, allow device</button>
+                <button class="btn-deny" onclick="denyDevice()">No, don't allow device</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Balance -->
+    <div class="quick-balance-section" id="qbSection">
+        <div class="qb-toggle" onclick="toggleQB()">
+            <span class="qb-arrow" id="qbArrow">&#8963;</span>
+            <span class="qb-text">Quick Balance</span>
+        </div>
+
+        <div class="qb-panel" id="qbPanel">
+            <p>Enter your username above to view balances without logging in fully.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="ncua-box">
+                <div class="ncua-logo-text">NCUA</div>
+                <div class="ncua-subtext">
+                    National Credit Union Administration<br>
+                    A U.S. Government Agency
+                </div>
+            </div>
+
+            <div class="footer-text">
+                Federally Insured by NCUA.<br>
+                NMLS# 583215. Equal Housing Lender.
+            </div>
+
+            <svg class="housing-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.8l6 5.4V19h-2v-6H8v6H6v-7.8l6-5.4z"/>
+                <rect x="10" y="14" width="4" height="2"/>
+            </svg>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
